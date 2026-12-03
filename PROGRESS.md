@@ -1,5 +1,13 @@
 # Progress
 
+### 2026-12-03 (later)
+- **Design page** at `/design` (nav: Design): the studio side of the work, from designbyrich. Synergetic 3D
+  render, Bidii brochure, Best Kenya College social, the Jendie and "Pole pole" spec pieces (labelled
+  Concept), and four explainer videos (`preload="none"`, so they only download on play). Media lives in
+  `public/design/`, copy in `content.ts` (`designPage`, `designWork`, `designVideos`). Prerendered as
+  `design.html` like the other pages, with a `/design` rewrite in `vercel.json`.
+- Next: richmaina.co.ke → this site. Once the domain points at Vercel, change `siteUrl` in `content.ts`.
+
 ### 2026-12-03
 - **SEO pass.** New `scripts/prerender.mjs` runs after `vite build` and writes a real HTML file per page
   (`story.html`, `projects.html`, `about.html`, `contact.html`, plus `index.html`) with its own title,

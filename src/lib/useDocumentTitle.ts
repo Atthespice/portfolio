@@ -9,6 +9,7 @@ const paths: Record<PageKey, string | null> = {
   projects: "/projects",
   about: "/about",
   contact: "/contact",
+  design: "/design",
   notFound: null,
 };
 

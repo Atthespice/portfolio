@@ -73,6 +73,7 @@ export const pageTitles = {
   projects: "Projects: websites, apps & systems | Rich Maina",
   about: "About Rich Maina: skills, tools & training",
   contact: "Hire a developer in Nairobi | Contact Rich Maina",
+  design: "Design work: branding, print, video & 3D | Rich Maina",
   notFound: "Page not found | Rich Maina",
 };
 
@@ -83,6 +84,7 @@ export const pageDescriptions = {
   projects: "Websites, web apps and network projects by Rich Maina: Bidii Driving School, anika, Jendie Automobiles, TrackMyKid, Katiba OS and more.",
   about: "Skills, tools and training of Rich Maina, a Nairobi developer: React, Next.js, Supabase, Cloudflare, M-Pesa integration, networking and design.",
   contact: "Tell me what's slowing your business down and I'll tell you how I'd fix it. Web and app development in Nairobi, Kenya. Call 0727 305 152.",
+  design: "Brand, print, explainer videos and 3D from Rich Maina's Nairobi studio, designbyrich: Synergetic, Bidii Driving School, Best Kenya College and more.",
   notFound: "This page doesn't exist. Head back to Rich Maina's portfolio.",
 };
 
@@ -920,3 +922,144 @@ export const investTicker = {
   },
   storyMove: "moved $RICH",
 };
+
+// ---------------------------------------------------------------------------
+// Design page (/design): work from Rich's studio, designbyrich. Images and videos
+// live in public/design/. Spec work must keep `concept: true` so it's labelled.
+// ---------------------------------------------------------------------------
+
+export interface DesignPiece {
+  title: string;
+  /** Short "what it is" line, shown small above the description. */
+  kind: string;
+  description: string;
+  image: string;
+  width: number;
+  height: number;
+  alt: string;
+  /** Unpaid spec work, labelled "Concept" on the card. */
+  concept?: boolean;
+  /** Spans the full grid width (landscape renders). */
+  wide?: boolean;
+}
+
+export interface DesignVideo {
+  title: string;
+  kind: string;
+  description?: string;
+  src: string;
+  poster: string;
+  width: number;
+  height: number;
+}
+
+export const designPage = {
+  eyebrow: "Design",
+  headline: "Before the code, the brand.",
+  intro:
+    "Apps are half of what I do. The other half is design: logos, brochures, social media, explainer " +
+    "videos and 3D. I run that side as a studio called designbyrich, so the business that gets an app " +
+    "from me can get a brand that matches it.",
+  studioButton: "Visit designbyrich.co.ke",
+  workTitle: "Brand, print and 3D",
+  conceptLabel: "Concept",
+  videosTitle: "Explainer videos",
+  videosIntro:
+    "Short videos in English and Swahili that walk customers and staff through a process, one step at a time.",
+  ctaTitle: "Need a brand, not just an app?",
+  ctaText: "Send the studio a message on WhatsApp or see more work on Instagram.",
+  ctaWhatsApp: "https://wa.me/254727305152?text=" + encodeURIComponent("Hi Rich, I saw your design work and I'd like to talk about a project."),
+  ctaWhatsAppLabel: "WhatsApp the studio",
+  ctaInstagramLabel: "Instagram @designsby.rich",
+};
+
+export const designWork: DesignPiece[] = [
+  {
+    title: "Synergetic tower",
+    kind: "3D render · Real-time web 3D",
+    description:
+      "Architectural 3D visualisation that runs live in the browser, so buyers can turn the building around themselves.",
+    image: "/design/synergetic-poster.webp",
+    width: 1600,
+    height: 800,
+    alt: "3D render of the Synergetic tower: a glass office building with dark vertical fins, a two-storey podium and a landscaped plaza",
+    wide: true,
+  },
+  {
+    title: "Bidii Driving School, Meru",
+    kind: "Brochure · Flyers · Photography",
+    description:
+      "An A4 brochure with the fees for every licence class and the reasons to choose Bidii, plus flyers and photos I shot at the school.",
+    image: "/design/bidii-brochure.webp",
+    width: 877,
+    height: 1241,
+    alt: "Bidii Driving School A4 brochure: fees for each licence class, reasons to choose Bidii, and booking details",
+  },
+  {
+    title: "Best Kenya College, Meru",
+    kind: "Social media · Photography",
+    description:
+      "Monthly social media for the college, like this Mashujaa Day post thanking students, lecturers and instructors.",
+    image: "/design/bkc-mashujaa.webp",
+    width: 900,
+    height: 1113,
+    alt: "Best Kenya College Mashujaa Day social post thanking students, lecturers and instructors",
+  },
+  {
+    title: "Jendie tracking ad",
+    kind: "Spec ad",
+    description: "An ad idea for Jendie's vehicle tracking, built around one line: \"Your car is never really lost.\"",
+    image: "/design/concept-jendie.webp",
+    width: 864,
+    height: 1080,
+    alt: "Concept ad for Jendie vehicle tracking: a white car drives up a red GPS route under the headline 'Your car is never really lost.'",
+    concept: true,
+  },
+  {
+    title: "\"Pole pole\" governor posters",
+    kind: "Poster series",
+    description: "A poster idea for Techprints speed governors: a matatu cuts through a giant 80, the PSV speed limit.",
+    image: "/design/concept-polepole.webp",
+    width: 960,
+    height: 960,
+    alt: "Concept poster 'Pole pole' for Techprints speed governors: a matatu cuts through a giant 80, the PSV speed limit",
+    concept: true,
+  },
+];
+
+export const designVideos: DesignVideo[] = [
+  {
+    title: "Jendie Automobiles",
+    kind: "NTSA fitting code explainer · English · 2:13",
+    src: "/design/jendie-fitting.mp4",
+    poster: "/design/jendie-fitting-poster.webp",
+    width: 540,
+    height: 960,
+  },
+  {
+    title: "Techprints Automobiles",
+    kind: "How NTSA speed governors work · 2:10",
+    src: "/design/techprints-ntsa.mp4",
+    poster: "/design/techprints-ntsa-poster.webp",
+    width: 540,
+    height: 960,
+  },
+  {
+    title: "designbyrich",
+    kind: "Studio promo · 1:47",
+    src: "/design/studio-promo.mp4",
+    poster: "/design/studio-promo-poster.webp",
+    width: 540,
+    height: 960,
+  },
+  {
+    title: "Bidii Driving School",
+    kind: "Staff training video · Swahili · 4:24",
+    description:
+      "A nine-step walkthrough that trains front-desk staff on the school's portal, from the morning login to closing the day.",
+    src: "/design/bidii-portal.mp4",
+    poster: "/design/bidii-portal-poster.webp",
+    width: 960,
+    height: 540,
+  },
+];
