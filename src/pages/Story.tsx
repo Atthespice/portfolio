@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowDown, ArrowRight, Rocket } from "lucide-react";
-import { chapters, storyEpilogue, storyParts, pageTitles } from "../content";
+import { chapters, storyEpilogue, storyParts } from "../content";
 import { StoryPath, type EndStop } from "../components/StoryPath";
 import { ChapterBook } from "../components/ChapterBook";
 import { useReducedMotion } from "../lib/useReducedMotion";
@@ -20,7 +20,7 @@ function partOf(chapterNumber: number): number {
 }
 
 export function Story() {
-  useDocumentTitle(pageTitles.story);
+  useDocumentTitle("story");
   const location = useLocation();
   const reducedMotion = useReducedMotion();
   const pickerRef = useRef<HTMLDivElement>(null);

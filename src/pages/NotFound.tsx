@@ -1,10 +1,10 @@
 import { Link } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
-import { notFoundCopy, pageTitles } from "../content";
+import { notFoundCopy } from "../content";
 import { useDocumentTitle } from "../lib/useDocumentTitle";
 
 export function NotFound() {
-  useDocumentTitle(pageTitles.notFound);
+  useDocumentTitle("notFound");
   return (
     <section className="flex min-h-[70svh] flex-col items-center justify-center px-4 text-center sm:px-6">
       <p className="text-7xl font-black text-yellow">404</p>

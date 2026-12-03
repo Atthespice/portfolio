@@ -59,14 +59,31 @@ export const homeCopy = {
 export const footerLine =
   "Ambitious by nature and methodical by practice. Open to freelance work.";
 
-/** Browser-tab titles, one per page. */
+/**
+ * The site's public address. Every canonical link, link preview, sitemap entry and the
+ * structured data for Google are built from this one value (see scripts/prerender.mjs),
+ * so moving to a custom domain later is a one-line change here.
+ */
+export const siteUrl = "https://portfolio-at-the-spice.vercel.app";
+
+/** Browser-tab titles, one per page. These are also what Google shows as the blue link. */
 export const pageTitles = {
-  home: "Rich Maina | Developer in Nairobi",
-  story: "Story | Rich Maina",
-  projects: "All projects | Rich Maina",
-  about: "About | Rich Maina",
-  contact: "Contact | Rich Maina",
+  home: "Rich Maina | Web & App Developer in Nairobi, Kenya",
+  story: "Project Story: 13 apps built in Nairobi | Rich Maina",
+  projects: "Projects: websites, apps & systems | Rich Maina",
+  about: "About Rich Maina: skills, tools & training",
+  contact: "Hire a developer in Nairobi | Contact Rich Maina",
   notFound: "Page not found | Rich Maina",
+};
+
+/** The grey text under each page's link in Google results. Keep each under ~155 characters. */
+export const pageDescriptions = {
+  home: "Rich Maina is a web and app developer in Nairobi. I build systems that replace notebooks and WhatsApp groups for Kenyan businesses, with M-Pesa and SMS built in.",
+  story: "Every project in order: the problem, what I built and where it is now. Driving school, laundry, rent, school van tracking and car dealership systems in Kenya.",
+  projects: "Websites, web apps and network projects by Rich Maina: Bidii Driving School, anika, Jendie Automobiles, TrackMyKid, Katiba OS and more.",
+  about: "Skills, tools and training of Rich Maina, a Nairobi developer: React, Next.js, Supabase, Cloudflare, M-Pesa integration, networking and design.",
+  contact: "Tell me what's slowing your business down and I'll tell you how I'd fix it. Web and app development in Nairobi, Kenya. Call 0727 305 152.",
+  notFound: "This page doesn't exist. Head back to Rich Maina's portfolio.",
 };
 
 export const notFoundCopy = {
@@ -83,6 +100,9 @@ export const contacts = {
   phone: "0727 305 152",
   github: "https://github.com/Atthespice",
   location: "Nairobi, Kenya",
+  /** Rich's design studio: branding, print, motion and 3D. Linked from the footer. */
+  studio: { name: "designbyrich", url: "https://designbyrich.co.ke", label: "Design studio" },
+  instagram: "https://www.instagram.com/designsby.rich/",
 };
 
 export interface Service {

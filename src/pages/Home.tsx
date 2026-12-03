@@ -8,11 +8,11 @@ import { HeroGlobe } from "../components/HeroGlobe";
 import { InvestTicker } from "../components/InvestTicker";
 import { HeroCalloutsCompact, HeroCalloutsLeft, HeroCalloutsRight } from "../components/HeroCallouts";
 import { useReducedMotion } from "../lib/useReducedMotion";
-import { homeCopy, services, contacts, worldSection, pageTitles } from "../content";
+import { homeCopy, services, contacts, worldSection } from "../content";
 import { useDocumentTitle } from "../lib/useDocumentTitle";
 
 export function Home() {
-  useDocumentTitle(pageTitles.home);
+  useDocumentTitle("home");
   const reducedMotion = useReducedMotion();
   const { hash } = useLocation();
 

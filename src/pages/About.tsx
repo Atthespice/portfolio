@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { Link } from "react-router-dom";
 import { animate, AnimatePresence, motion, useInView } from "framer-motion";
 import { ArrowRight, Award, GraduationCap, Hammer, Map, Rocket, ShieldAlert } from "lucide-react";
-import { aboutPage, investTicker, techStack, certifications, education, pageTitles } from "../content";
+import { aboutPage, investTicker, techStack, certifications, education } from "../content";
 import { formatPrice, tickerGrowthPercent, tickerPrice } from "../lib/ticker";
 import { useReducedMotion } from "../lib/useReducedMotion";
 import aboutPhoto from "../assets/about-photo.webp";
@@ -189,7 +189,7 @@ function SectionTitle({ children }: { children: string }) {
 }
 
 export function About() {
-  useDocumentTitle(pageTitles.about);
+  useDocumentTitle("about");
   const reveal = useReveal();
 
   return (

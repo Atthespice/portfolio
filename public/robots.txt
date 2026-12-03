@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://portfolio-at-the-spice.vercel.app/sitemap.xml
