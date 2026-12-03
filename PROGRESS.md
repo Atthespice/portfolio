@@ -6,7 +6,9 @@
   Concept), and four explainer videos (`preload="none"`, so they only download on play). Media lives in
   `public/design/`, copy in `content.ts` (`designPage`, `designWork`, `designVideos`). Prerendered as
   `design.html` like the other pages, with a `/design` rewrite in `vercel.json`.
-- Next: richmaina.co.ke → this site. Once the domain points at Vercel, change `siteUrl` in `content.ts`.
+- **Custom domain: https://richmaina.co.ke** (registered at HostAfrica, nameservers switched to Vercel DNS).
+  `siteUrl` changed in `content.ts`; prerender now swaps whatever origin `index.html`'s canonical uses, so
+  a future move is still one edit. The old vercel.app address keeps working; canonicals point to the new domain.
 
 ### 2026-12-03
 - **SEO pass.** New `scripts/prerender.mjs` runs after `vite build` and writes a real HTML file per page

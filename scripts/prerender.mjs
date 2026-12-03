@@ -34,6 +34,11 @@ import {
 
 const dist = new URL("../dist/", import.meta.url);
 const template = readFileSync(new URL("index.html", dist), "utf8");
+// Whatever address index.html was written with (its canonical link) gets swapped for siteUrl,
+// so changing domains only ever needs the one edit in content.ts.
+const templateOrigin = template.match(/<link rel="canonical" href="(https?:\/\/[^/"]+)/)?.[1];
+if (!templateOrigin) throw new Error("index.html needs a <link rel=\"canonical\"> with an absolute URL");
+const originRe = new RegExp(templateOrigin.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "g");
 const today = new Date().toISOString().slice(0, 10);
 
 const esc = (s) =>
@@ -186,7 +191,7 @@ for (const page of pages) {
     .replace(/<title>[^<]*<\/title>/, `<title>${esc(title)}</title>`)
     .replace(/<link rel="canonical" href="[^"]*"/, `<link rel="canonical" href="${esc(url)}"`)
     .replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/, `<script type="application/ld+json">\n${jsonLd(page)}\n</script>`)
-    .replace(/https:\/\/portfolio-at-the-spice\.vercel\.app/g, siteUrl);
+    .replace(originRe, siteUrl);
   for (const [attr, name, value] of [
     ["name", "description", description],
     ["property", "og:url", url],
@@ -212,7 +217,7 @@ ${pages.map((p) => `  <url><loc>${siteUrl}${p.path}</loc><lastmod>${today}</last
 `,
 );
 writeFileSync(new URL("robots.txt", dist), `User-agent: *\nAllow: /\n\nSitemap: ${siteUrl}/sitemap.xml\n`);
-const llms = readFileSync(new URL("llms.txt", dist), "utf8").replace(/https:\/\/portfolio-at-the-spice\.vercel\.app/g, siteUrl);
+const llms = readFileSync(new URL("llms.txt", dist), "utf8").replace(originRe, siteUrl);
 writeFileSync(new URL("llms.txt", dist), llms);
 
 console.log(`prerender: wrote ${pages.length} pages + sitemap.xml, robots.txt, llms.txt for ${siteUrl}`);
