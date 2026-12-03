@@ -32,6 +32,20 @@ export function Footer() {
             <GithubMark size={16} />
             GitHub
           </a>
+          <a
+            href={contacts.studio.url}
+            className="flex min-h-11 flex-shrink-0 items-center gap-2 text-sm text-mist transition-colors hover:text-yellow"
+          >
+            {contacts.studio.label}: {contacts.studio.name}
+          </a>
+          <a
+            href={contacts.instagram}
+            target="_blank"
+            rel="noreferrer"
+            className="flex min-h-11 flex-shrink-0 items-center gap-2 text-sm text-mist transition-colors hover:text-yellow"
+          >
+            Instagram
+          </a>
         </div>
       </div>
     </footer>

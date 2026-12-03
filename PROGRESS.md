@@ -1,5 +1,19 @@
 # Progress
 
+### 2026-12-03
+- **SEO pass.** New `scripts/prerender.mjs` runs after `vite build` and writes a real HTML file per page
+  (`story.html`, `projects.html`, `about.html`, `contact.html`, plus `index.html`) with its own title,
+  description, canonical, link-preview tags, JSON-LD (Person + WebSite + ProfilePage/WebPage) and the
+  page's text inside `#root`, so Google, WhatsApp and AI crawlers read words instead of an empty div.
+  React replaces that text on load. `vercel.json` maps `/story` → `/story.html` etc. before the SPA fallback.
+- `siteUrl` in `content.ts` is now the one place the domain lives: sitemap.xml and robots.txt are generated
+  from it (removed from `public/`), and llms.txt is rewritten from it. Change it there if a custom domain is added.
+- Sharper keyword titles + a `pageDescriptions` entry per page; `useDocumentTitle("story")` now takes a page
+  key and also updates description/canonical/og:url on client-side navigation.
+- Footer links to the design studio (designbyrich.co.ke) and Instagram @designsby.rich; JSON-LD `worksFor`
+  links the two sites. designbyrich.co.ke/websites/ links back here.
+- Share `portfolio-at-the-spice.vercel.app`, not the long `portfolio-xxxx-...vercel.app` deployment URLs.
+
 ### 2026-11-12
 - **Jendie Automobiles website added** (slug `jendie-website`, Client, live link https://jendie.co.ke):
   the rebuild of their public site in Astro, live since 2026-11-12. New Story stop 13 "A website that

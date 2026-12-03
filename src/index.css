@@ -133,3 +133,12 @@ body {
     scroll-behavior: auto !important;
   }
 }
+
+/* Plain-HTML copy of each page, written by scripts/prerender.mjs for search engines and
+   shown only for the moment before the app starts (or if JavaScript is off). */
+.seo-fallback h1 { font-size: 2rem; font-weight: 800; line-height: 1.1; margin-bottom: 1rem; }
+.seo-fallback h2 { font-size: 1.35rem; font-weight: 700; margin: 2rem 0 0.5rem; }
+.seo-fallback h3 { font-weight: 600; margin-top: 1rem; }
+.seo-fallback p, .seo-fallback li { line-height: 1.6; margin-bottom: 0.4rem; }
+.seo-fallback nav ul { display: flex; flex-wrap: wrap; gap: 1rem; margin-bottom: 2rem; }
+.seo-fallback a { color: var(--color-yellow); text-decoration: underline; }
