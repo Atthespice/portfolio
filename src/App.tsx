@@ -11,6 +11,7 @@ const Story = lazy(() => import("./pages/Story").then((module) => ({ default: mo
 const Projects = lazy(() => import("./pages/Projects").then((module) => ({ default: module.Projects })));
 const About = lazy(() => import("./pages/About").then((module) => ({ default: module.About })));
 const NotFound = lazy(() => import("./pages/NotFound").then((module) => ({ default: module.NotFound })));
+const Design = lazy(() => import("./pages/Design").then((module) => ({ default: module.Design })));
 const Contact = lazy(() => import("./pages/Contact").then((module) => ({ default: module.Contact })));
 
 function App() {
@@ -26,6 +27,7 @@ function App() {
               <Route path="/story" element={<Story />} />
               <Route path="/projects" element={<Projects />} />
               <Route path="/about" element={<About />} />
+              <Route path="/design" element={<Design />} />
               <Route path="/contact" element={<Contact />} />
               <Route path="*" element={<NotFound />} />
             </Routes>

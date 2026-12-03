@@ -27,6 +27,9 @@ import {
   education,
   contactIntro,
   contacts,
+  designPage,
+  designWork,
+  designVideos,
 } from "../src/content.ts";
 
 const dist = new URL("../dist/", import.meta.url);
@@ -46,7 +49,7 @@ function projectItem(p) {
 
 const nav = `<nav aria-label="Pages"><ul>
 <li>${link("/", "Home")}</li><li>${link("/story", "Story")}</li><li>${link("/projects", "Projects")}</li>
-<li>${link("/about", "About")}</li><li>${link("/contact", "Contact")}</li>
+<li>${link("/about", "About")}</li><li>${link("/design", "Design")}</li><li>${link("/contact", "Contact")}</li>
 <li>${link(contacts.studio.url, `${contacts.studio.label}: ${contacts.studio.name}`)}</li></ul></nav>`;
 
 const contactBlock = `<section><h2>Contact</h2><p>${esc(contactIntro)}</p><ul>
@@ -101,6 +104,23 @@ const pages = [
       .map((c) => `<li>${esc(c.title)}: ${esc(c.detail)}</li>`)
       .join("")}</ul></section>
 <section><h2>Education</h2><ul>${education.map((e) => `<li>${esc(e.title)}: ${esc(e.detail)}</li>`).join("")}</ul></section>`,
+  },
+  {
+    key: "design",
+    path: "/design",
+    file: "design.html",
+    body: `<h1>${esc(designPage.headline)}</h1><p>${esc(designPage.intro)}</p>
+<p>${link(contacts.studio.url, designPage.studioButton)}</p>
+<section><h2>${esc(designPage.workTitle)}</h2><ul>${designWork
+      .map(
+        (d) =>
+          `<li><img src="${esc(d.image)}" width="${d.width}" height="${d.height}" alt="${esc(d.alt)}" loading="lazy" style="max-width:100%;height:auto"><h3>${esc(d.title)}${d.concept ? ` (${esc(designPage.conceptLabel)})` : ""}</h3><p>${esc(d.kind)}</p><p>${esc(d.description)}</p></li>`,
+      )
+      .join("")}</ul></section>
+<section><h2>${esc(designPage.videosTitle)}</h2><p>${esc(designPage.videosIntro)}</p><ul>${designVideos
+      .map((v) => `<li><h3>${esc(v.title)}</h3><p>${esc(v.kind)}</p>${v.description ? `<p>${esc(v.description)}</p>` : ""}</li>`)
+      .join("")}</ul></section>
+<p>${link(contacts.instagram, designPage.ctaInstagramLabel)}</p>`,
   },
   {
     key: "contact",
