@@ -439,13 +439,14 @@ export const projects: Project[] = [
     slug: "track-my-kid",
     name: "TrackMyKid",
     category: "Client",
-    role: "Client · Live product (Jendie Automobiles)",
+    role: "Client · Jendie Automobiles",
     description:
       "Shows Kenyan parents exactly where the school van is and sends an instant alert the moment " +
       "their child boards, arrives, or is dropped home.",
     stack: ["HTML", "CSS", "JavaScript"],
     repoUrl: null,
-    liveUrl: "https://trackmykid.co.ke",
+    // trackmykid.co.ke stopped serving the app on 2026-12-04 (host returns 404). Put the URL back when it's live again.
+    liveUrl: null,
     featured: false,
   },
   {
