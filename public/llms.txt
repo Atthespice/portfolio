@@ -2,8 +2,8 @@
 
 > Developer from Nairobi, Kenya. Builds apps that replace slow, manual work for Kenyan businesses: rent collection (M-Pesa matching, SMS reminders), laundry shop records, driving school management, school van tracking, and more. Also builds and runs building Wi-Fi networks.
 
-- [Story](https://portfolio-at-the-spice.vercel.app/story): every project in order, with the problem, what was built, and where it is now
-- [About](https://portfolio-at-the-spice.vercel.app/about): skills, tools, training, and what's coming next
-- [Contact](https://portfolio-at-the-spice.vercel.app/contact): email richmaina0@gmail.com
-- [Projects](https://portfolio-at-the-spice.vercel.app/projects): every website, app and network project, with live links
+- [Story](https://richmaina.co.ke/story): every project in order, with the problem, what was built, and where it is now
+- [About](https://richmaina.co.ke/about): skills, tools, training, and what's coming next
+- [Contact](https://richmaina.co.ke/contact): email richmaina0@gmail.com
+- [Projects](https://richmaina.co.ke/projects): every website, app and network project, with live links
 - [designbyrich](https://designbyrich.co.ke/): Rich's design studio for branding, print, motion and 3D (Instagram @designsby.rich)

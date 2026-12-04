@@ -64,7 +64,7 @@ export const footerLine =
  * structured data for Google are built from this one value (see scripts/prerender.mjs),
  * so moving to a custom domain later is a one-line change here.
  */
-export const siteUrl = "https://portfolio-at-the-spice.vercel.app";
+export const siteUrl = "https://richmaina.co.ke";
 
 /** Browser-tab titles, one per page. These are also what Google shows as the blue link. */
 export const pageTitles = {
